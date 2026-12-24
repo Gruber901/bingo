@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d4a4f">
+<title>Bingo spotter</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%231f63c4'/><circle cx='16' cy='16' r='9' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body data-screen="start">
+
+<main id="start" class="screen">
+  <h1 class="balls" aria-label="Bingo"><span class="ball b">B</span><span class="ball i">I</span><span class="ball n">N</span><span class="ball g">G</span><span class="ball o">O</span></h1>
+  <p class="lead">Prop your phone over your card. It listens to the caller and shows you which squares to mark.</p>
+  <p id="start-error" class="error" role="alert" hidden></p>
+  <button id="btn-camera" class="primary">Start camera</button>
+  <button id="btn-resume" hidden>Continue last game</button>
+  <p class="small">Your card is read on this phone. Safari may send sound to Apple to turn speech into text.</p>
+</main>
+
+<div id="stage">
+  <div id="view">
+    <video id="video" playsinline muted autoplay></video>
+    <svg id="overlay" aria-hidden="true"></svg>
+    <div id="handles">
+      <button class="handle" aria-label="Top left corner"></button>
+      <button class="handle" aria-label="Top right corner"></button>
+      <button class="handle" aria-label="Bottom right corner"></button>
+      <button class="handle" aria-label="Bottom left corner"></button>
+    </div>
+  </div>
+  <canvas id="loupe" width="240" height="240" hidden></canvas>
+</div>
+
+<section id="align" class="screen">
+  <p id="align-help">Drag the four dots to the outer corners of the number squares. Leave out the B-I-N-G-O heading.</p>
+  <button id="btn-read" class="primary">Read card</button>
+  <button id="btn-aligned" class="primary">Done</button>
+</section>
+
+<section id="review" class="screen">
+  <h2>Check the numbers</h2>
+  <p id="review-help"></p>
+  <canvas id="photo" width="800" height="800" role="img" aria-label="Photo of your card"></canvas>
+  <div id="fields" class="grid"></div>
+  <button id="btn-play" class="primary">Start listening</button>
+  <button id="btn-rescan">Take it again</button>
+</section>
+
+<section id="play" class="screen">
+  <div id="now" aria-live="assertive">
+    <span id="now-ball" class="ball" hidden></span>
+    <p id="now-text">Waiting for the first call</p>
+  </div>
+  <div id="ask" hidden>
+    <p id="ask-text"></p>
+    <div id="ask-options"></div>
+  </div>
+  <button id="listening" data-status="off"><i></i><span id="listening-text">Not listening</span><span id="heard"></span></button>
+  <div id="card" class="grid"></div>
+  <p class="small" id="card-help">Missed a call? Tap its square. Tap again to take it back.</p>
+  <ol id="history" aria-label="Numbers called, latest first"></ol>
+  <div class="row">
+    <button id="btn-undo">Undo</button>
+    <button id="btn-realign">Realign</button>
+    <button id="btn-new">New game</button>
+  </div>
+</section>
+
+<dialog id="bingo">
+  <div class="balls"><span class="ball b">B</span><span class="ball i">I</span><span class="ball n">N</span><span class="ball g">G</span><span class="ball o">O</span></div>
+  <p>Shout now! Your line:</p>
+  <p id="bingo-line"></p>
+  <button id="btn-again" class="primary">New game, same card</button>
+  <button id="btn-keep">Keep playing</button>
+</dialog>
+
+<dialog id="newgame">
+  <p>Clear the called numbers and start again?</p>
+  <button id="btn-same" class="primary">Same card</button>
+  <button id="btn-other">Different card</button>
+  <button id="btn-cancel">Cancel</button>
+</dialog>
+</body>
+</html>
